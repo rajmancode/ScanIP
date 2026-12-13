@@ -37,7 +37,9 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: ScanIP 1.0.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          make_latest: true
+          # Draft: only people with access to this repo can see or download it.
+          # Untick "draft" on GitHub (Releases > Edit) to make a build public.
+          draft: true
           files: ScanIP.apk
           body: |
             Download **ScanIP.apk** below on your Android phone and open it to install.
